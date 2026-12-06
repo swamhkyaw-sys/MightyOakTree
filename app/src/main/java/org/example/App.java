@@ -1,9 +1,28 @@
+
 package org.example;
 
 public class App {
     public static void main(String[] args) {
-      System.out.println("This is where you will put the driver program! It will run the source code that you write for the lab.");
-      System.out.println("Create separate files when writing your source code. Don't put all of your source code in this file!");
-      System.out.println("You can delete these println statements and replace them with your driver program.");
+        BinaryTree tree = new BinaryTree(new Squirrel("Cheeks"));
+        Node root = tree.getRoot();
+
+        Node nodeTwo = new Node(new Squirrel("Squeaks"));
+        Node nodeThree = new Node(new Squirrel("Mr. Fluffy Butt"));
+        Node nodeFour = new Node(new Squirrel("Acorn"));
+        Node nodeFive = new Node(new Squirrel("Nutmeg"));
+
+        root.set_left(nodeTwo);
+        root.set_right(nodeThree);
+        nodeTwo.set_left(nodeFour);
+        nodeThree.set_right(nodeFive);
+
+        System.out.println("Root : " + root.getSquirrel().getName());
+        System.out.println("Left child : " + root.left().getSquirrel().getName());
+        System.out.println("Right child : " + root.right().getSquirrel().getName());
+
+        System.out.println();
+        System.out.println("Tree traversal from root to leaves:");
+
+        tree.traverse();
     }
 }
